@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
+const MIN_CHARS = 1;
 const MAX_CHARS = 1000;
 
 const entry = `FACE: Mara,34—oval face,wide-set almond brown eyes 1 eye-width apart,straight thick brows,short straight nose,full lower lip,warm brown skin,black centre-part hairline,mole left cheek. Same seed+face ref always.
@@ -9,8 +10,10 @@ TEMPLATE: [FACE]+[STYLE+LIGHT]+[SCENE]+[POSE=standing,weight left]+[WARDROBE=mus
 REUSE: swap FACE block for another character; keep all other slots+defaults.
 CHECK pass/fail: eye spacing,brows,nose,mouth,mole,hairline,skin match? key left,rim right? palette clean? hands 5 fingers,no drift/warp? grain even,no noise/shine? Any NO: regenerate,fix only that slot.`;
 
-if (entry.length < 1 || entry.length > MAX_CHARS) {
-  throw new Error(`entry must be 1-${MAX_CHARS} chars, got ${entry.length}`);
+if (entry.length < MIN_CHARS || entry.length > MAX_CHARS) {
+  throw new Error(
+    `entry must be ${MIN_CHARS}-${MAX_CHARS} chars, got ${entry.length}`,
+  );
 }
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", entry, "utf8");
