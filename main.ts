@@ -1,0 +1,15 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const entry = `FACE: Mara,34—oval face,wide-set almond brown eyes 1 eye-width apart,straight thick brows,short straight nose,full lower lip,warm brown skin,black centre-part hairline,mole left cheek. Same seed+face ref always.
+STYLE+LIGHT: matte gouache editorial; teal/ochre/cream/coral only; dry-brush grain,no gloss; soft window key camera-left 45°,warm rim right,low contrast,5200K.
+TEMPLATE: [FACE]+[STYLE+LIGHT]+[SCENE]+[POSE=standing,weight left]+[WARDROBE=mustard coat,cream scarf]+[CAMERA=50mm waist-up,eye-level]. NEG: no new face/age/hair,palette creep,plastic skin,extra fingers.
+3 SCENES (change only SCENE+POSE): 1 rainy market,umbrella up; 2 night train,reading by window; 3 rooftop garden,watering herbs at dawn.
+REUSE: swap FACE block for another character; keep all other slots+defaults.
+CHECK pass/fail: eye spacing,brows,nose,mouth,mole,hairline,skin match? key left,rim right? palette clean? hands 5 fingers,no drift/warp? grain even,no noise/shine? Any NO: regenerate,fix only that slot.`;
+
+if (entry.length < 1 || entry.length > 1000) {
+  throw new Error(`entry must be 1-1000 chars, got ${entry.length}`);
+}
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", entry, "utf8");
+console.log(`wrote ${entry.length} chars`);
